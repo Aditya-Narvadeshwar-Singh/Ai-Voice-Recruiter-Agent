@@ -21,10 +21,11 @@ export async function POST(req) {
     })
 
 
-    // x-ai/grok-4-fast:free
-
+    // 
+//deepseek/deepseek-chat-v3.1:free
+//openai/gpt-oss-20b:free
     const completion=await openai.chat.completions.create({
-        model:"deepseek/deepseek-chat-v3.1:free",
+        model:"nvidia/nemotron-nano-12b-v2-vl:free",
         messages:[{
             role:"user" , content :FINAL_PROMPT}
         ],

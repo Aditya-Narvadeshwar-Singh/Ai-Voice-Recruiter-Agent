@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { ArrowLeft, Calendar, Clock, Copy, List, Mail, Plus } from 'lucide-react'
+import { ArrowLeft, Calendar, Clock, Copy, List, Mail, Plus, MessageSquare } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
@@ -9,6 +9,7 @@ import { toast } from 'sonner'
 function InterviewLink({interview_id,formData}) {
 
 const url=process.env.NEXT_PUBLIC_HOST_URL+'/'+interview_id
+const shareText = `Check out this AI Interview for ${formData?.jobPosition || 'a position'}: ${url}`
 
   const GetInterviewUrl=()=>{
     
@@ -17,7 +18,20 @@ const url=process.env.NEXT_PUBLIC_HOST_URL+'/'+interview_id
 
   const onCopyLink=async()=>{
     await navigator.clipboard.writeText(url);
-    toast('Link Copied')
+    toast.success('Link Copied')
+  }
+
+  const shareViaEmail = () => {
+    const subject = encodeURIComponent(`AI Interview Link - ${formData?.jobPosition || 'Interview'}`);
+    const body = encodeURIComponent(`Hi,\n\nI'm sharing an AI interview link with you:\n\n${shareText}\n\nBest regards`);
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    toast.success('Opening email client...');
+  }
+
+  const shareViaWhatsApp = () => {
+    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+    window.open(whatsappUrl, '_blank');
+    toast.success('Opening WhatsApp...');
   }
 
   return (
@@ -57,11 +71,24 @@ const url=process.env.NEXT_PUBLIC_HOST_URL+'/'+interview_id
 
 
            <div className='mt-7 bg-white p-5 rounded-lg w-full'>
-            <h2 className='font-bold'>Share Via</h2>
-            <div className='flex gap-7 mt-2'>
-             <Button variant={'outline'} className=''><Mail/>Email</Button>
-             <Button variant={'outline'} className=''><Mail/>slack</Button>
-             <Button variant={'outline'} className=''><Mail/>Whatsapp</Button>
+            <h2 className='font-bold mb-4'>Share Via</h2>
+            <div className='flex gap-4'>
+             <Button 
+               variant={'outline'} 
+               className='flex items-center gap-2'
+               onClick={shareViaEmail}
+             >
+               <Mail className='h-4 w-4'/>
+               <span>Email</span>
+             </Button>
+             <Button 
+               variant={'outline'} 
+               className='flex items-center gap-2'
+               onClick={shareViaWhatsApp}
+             >
+               <MessageSquare className='h-4 w-4'/>
+               <span>WhatsApp</span>
+             </Button>
            </div>
            </div>
 

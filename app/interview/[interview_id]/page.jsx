@@ -18,6 +18,7 @@ function Interview() {
 
   const [interviewData,setInterviewData]=useState();
   const [userName,setUserName]=useState();
+  const [userEmail,setUserEmail]=useState();
   const [loading,setLoading]=useState(false);
   const {interviewInfo,setInterviewInfo}=useContext(InterviewDataContext);
   const router =useRouter();
@@ -71,6 +72,7 @@ let { data: Interviews, error } = await supabase
   setInterviewInfo(
     {
       userName:userName,
+      userEmail:userEmail,
       interviewData:Interviews[0]
     }
   );
@@ -100,6 +102,11 @@ let { data: Interviews, error } = await supabase
             <div className='w-full'>
               <h2>Enter your full name</h2>
               <Input placeholder='e.g. Aditya Singh' onChange={(event)=>setUserName(event.target.value)}/>
+            </div>
+
+                 <div className='w-full'>
+              <h2>Enter your Email </h2>
+              <Input placeholder='e.g. adityasingh@gmail.com' onChange={(event)=>setUserEmail(event.target.value)}/>
             </div>
 
                
